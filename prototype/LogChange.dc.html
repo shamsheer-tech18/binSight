@@ -31,6 +31,11 @@ button,input,select{font-family:inherit}
   <main style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
     <a href="Recommendation.dc.html" style="font-size: 14px">← Back to recommendation</a>
     <div>
+      <ol aria-label="Steps" style="margin: 0 0 10px; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px">
+        <li style="padding: 4px 10px; border-radius: 999px; background: #E3EBDD; color: #1F4D34">Step 1 · Decided ✓</li>
+        <li style="padding: 4px 10px; border-radius: 999px; background: #1F4FB8; color: #FFFFFF; font-weight: 600">Step 2 · Log the change (you are here)</li>
+        <li style="padding: 4px 10px; border-radius: 999px; background: #EDEDED; color: #333333">Step 3 · Read the result after 2 audits</li>
+      </ol>
       <p style="margin: 0; font-size: 13px; color: #555555">Change log</p>
       <h1 style="margin: 4px 0 0; font-size: 28px">Log the change you made</h1>
       <p style="margin: 6px 0 0; color: #3D3D3D">Logging starts the measurement. Results come only from weighed audits after this date.</p>
@@ -65,29 +70,35 @@ button,input,select{font-family:inherit}
           <label for="ow" style="font-weight: 600">Owner</label>
           <input id="ow" type="text" value="Grounds · area supervisor" style="min-height: 44px; padding: 0 8px; border: 1px solid #8A8A8A; border-radius: 6px; font-size: 15px">
         </div>
+        <sc-if value="{{needsChoice}}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="grid-column: 1 / -1; border: 2px solid #8A5A00; background: #FFF8E6; border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+            <p style="margin: 0; font-weight: 700; font-size: 16px">Station C already has a change being measured</p>
+            <p style="margin: 0">A trash bin was paired there on Sep 15. If you log a second change now, BinSight can't tell which change caused any result. Choose one option to continue. Logging stays off until you do.</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <button type="button" onClick="{{chooseOther}}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #1F4FB8; background: #FFFFFF; color: #1F4FB8; font-weight: 600; font-size: 14px; cursor: pointer">Choose another station</button>
+              <button type="button" onClick="{{chooseFlag}}" aria-pressed="{{flagPressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: {{flagBorder}}; background: {{flagBg}}; color: #4D3300; font-weight: 600; font-size: 14px; cursor: pointer">Log with flag: “can't be attributed”</button>
+            </div>
+          </div>
+        </sc-if>
         <div style="grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
-          <button type="button" onClick="{{submit}}" style="min-height: 44px; padding: 0 22px; border-radius: 6px; border: 0; background: #1F4FB8; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">Log change</button>
+          <sc-if value="{{canLog}}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{submit}}" style="min-height: 44px; padding: 0 22px; border-radius: 6px; border: 0; background: #1F4FB8; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">{{logLabel}}</button>
+          </sc-if>
+          <sc-if value="{{cannotLog}}" hint-placeholder-val="{{ false }}">
+            <button type="button" disabled aria-disabled="true" style="min-height: 44px; padding: 0 22px; border-radius: 6px; border: 0; background: #B8C2D6; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: not-allowed">Log change</button>
+          </sc-if>
           <span style="font-size: 13px; color: #555555">Linked to: “Put a trash bin right next to the Big Belly” (recommended Nov 21)</span>
         </div>
       </section>
     </sc-if>
 
-    <sc-if value="{{showWarn}}" hint-placeholder-val="{{ false }}">
-      <section role="alert" style="background: #FFFFFF; border: 2px solid #8A5A00; border-radius: 8px; padding: 22px; max-width: 880px; display: flex; flex-direction: column; gap: 12px">
-        <h2 style="margin: 0; font-size: 18px">Station C already has a change being measured</h2>
-        <p style="margin: 0">A trash bin was paired there on Sep 15. If you log a second change now, BinSight can't tell which change caused any result. Both results will be marked <strong>“can't be attributed”</strong>.</p>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap">
-          <button type="button" onClick="{{back}}" style="min-height: 44px; padding: 0 20px; border-radius: 6px; border: 0; background: #1F4FB8; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">Pick a different station</button>
-          <button type="button" onClick="{{forceLog}}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #8A8A8A; background: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">Log anyway</button>
-        </div>
-      </section>
-    </sc-if>
 
     <sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
       <section style="background: #FFFFFF; border: 2px solid #2F6B4A; border-radius: 8px; padding: 22px; max-width: 880px; display: flex; flex-direction: column; gap: 14px">
         <p style="margin: 0; font-size: 12px; font-weight: 600; color: #1F4D34">CHANGE LOGGED · NOW MEASURING</p>
         <h2 style="margin: 0; font-size: 20px">Station {{station}}: change logged for {{date}}</h2>
         <sc-if value="{{forced}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #7A3A05; font-weight: 600">Marked “can't be attributed”: another change is still being measured here.</p></sc-if>
+        <p style="margin: 0; font-size: 14px">Grounds has been notified. Owner: Grounds · area supervisor.</p>
         <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
           <li><strong>Waiting for audits.</strong> Sensor trends update weekly, but they are not the result.</li>
           <li><strong>Follow-up audit 1:</strong> Tue Dec 1 (monthly audit), at this station and comparison Station D.</li>
@@ -120,22 +131,31 @@ button,input,select{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { station: 'A', date: '2026-11-23', step: 'form', dateError: false, forced: false }; }
+  constructor(props) { super(props); this.state = { station: 'A', date: '2026-11-23', step: 'form', dateError: false, flagged: false }; }
   renderVals() {
     const s = this.state;
+    // Rev 2: Station C still has a change being measured, so the warning sits inside the form
+    // and logging stays off until the user picks "log with flag" or "choose another station".
+    const needsChoice = s.station === 'C';
+    const canLog = !needsChoice || s.flagged;
     return {
-      station: s.station, date: s.date, forced: s.forced,
+      station: s.station, date: s.date, forced: s.flagged && needsChoice,
       dateError: s.dateError, dateBorder: s.dateError ? '#8A2A00' : '#8A8A8A',
-      showForm: s.step === 'form', showWarn: s.step === 'warn', showDone: s.step === 'done',
-      onStation: (e) => this.setState({ station: e.target.value }),
+      showForm: s.step === 'form', showDone: s.step === 'done',
+      needsChoice, canLog, cannotLog: !canLog,
+      logLabel: needsChoice ? 'Log change with flag' : 'Log change',
+      flagPressed: s.flagged ? 'true' : 'false',
+      flagBorder: s.flagged ? '2px solid #8A5A00' : '1px solid #8A5A00',
+      flagBg: s.flagged ? '#FFE7A8' : '#FFFFFF',
+      onStation: (e) => this.setState({ station: e.target.value, flagged: false }),
       onDate: (e) => this.setState({ date: e.target.value, dateError: false }),
+      chooseOther: () => this.setState({ station: 'A', flagged: false }),
+      chooseFlag: () => this.setState({ flagged: true }),
       submit: () => {
         if (s.date > '2026-11-23') { this.setState({ dateError: true }); return; }
-        if (s.station === 'C') { this.setState({ step: 'warn' }); return; }
-        this.setState({ step: 'done', forced: false });
-      },
-      back: () => this.setState({ step: 'form' }),
-      forceLog: () => this.setState({ step: 'done', forced: true })
+        if (!canLog) return;
+        this.setState({ step: 'done' });
+      }
     };
   }
 }

@@ -46,8 +46,8 @@ A clickable, desktop-first web prototype (1280 px wide) for **BinSight**, a week
 
 1. **Overview** (`/`) — Header "Overview" with a week picker (calendar dropdown, weeks Sun–Sat, latest = Nov 15–21). Legend chips: Sensor (dashed) · Audit (solid). Section **WEEKLY PRIORITIES**: two tinted cards — "Curry Student Center needs a decision" and "Centennial Walkway result is ready". Section **All Stations**: table with badge, station, this week's sensor %, latest audit % (date, kg), status pill, "See station" link. Note strip for Station B (data quality low). Footer: "Next audit: Tue Dec 1."
 2. **Station detail** (`/station/a`) — Sensor accuracy check first. Wrong-bin % (sensor), contaminated % (audit), readings left out (uncertain, whole bags). Top problem items. Mistakes by hour (bar chart). CTA "See recommended fix".
-3. **Recommendation** (`/station/a/fix`) — One fix, evidence with sources, confidence level, runner-up and 3rd option, owner (Grounds), how it will be checked. Buttons: Accept · I disagree, choose another option (asks why) · This can't be done (asks reason, then shows next option).
-4. **Change log** (`/log`) — Form: station, type of change, date, owner, linked recommendation. Rules: a future date is refused with an error; logging a second change at a station already being measured shows a warning. After logging: follow-up audit dates and the change history table.
+3. **Recommendation** (`/station/a/fix`) — One fix, evidence with sources, confidence level, runner-up and 3rd option, owner (Grounds), how it will be checked. Age shows "open 2 days, act within 14 days". Labelled steps (Decide → Log → Read the result). Owner field beside the primary button **"Accept, then log this change"**, with the line "Grounds is notified when you log this." Other buttons: I disagree, choose another option (asks why) · This can't be done (asks reason, then shows next option).
+4. **Change log** (`/log`) — Form: station, type of change, date, owner, linked recommendation. Rules: a future date is refused with an error; selecting a station that already has a change being measured shows a warning **inside the form**, and Log change stays disabled until the user picks "Log with flag" or "Choose another station". After logging: follow-up audit dates and the change history table.
 5. **Result — improved** (`/result/c`) — Station C vs comparison D at 3 audits (Sep 1, Oct 1, Nov 1) as a line or bar chart. Verdict "Improved", confidence. Guardrail: recyclables in trash did not increase. Events in the period. What BinSight learned (evidence, chosen fix, runner-up, verified). Buttons: Add to monthly report · Use this at Station A.
 6. **Summary** (`/summary`) — Title "Monthly Report" with a month-year dropdown (Nov 2026, Oct 2026, Sep 2026). H1 "REPORT: 4 Stations", with a line under it: "Sent to: University Waste Management Office team · Monthly, on the 1st · Next report: Tue Dec 1". Box **REPORT SUMMARY** with 2 bullet points. Fixes proven / failed / pending; progress against targets; which data can be trusted; value vs cost (or "cost data missing" + Request cost data). Download PDF.
 
@@ -55,12 +55,12 @@ Edge-case pages (reachable from the Overview):
 
 7. **Low confidence** (`/station/b`) — Sensor numbers hidden, no recommendation. Cause: glare. Last hand audit still shown. Buttons: Request a quick audit check · Ask BinSight team to fix the glare.
 8. **Offline** (`/station/d`) — "No data, not 0%". Since Wed Nov 18; data stored on the module for 7 days; audits still work. Button: Ask Grounds to check the station.
-9. **Result — no real change** (`/result/b`) — −2% vs −4%. Verdict "No real change". Suggests a different type of fix. Button: Add to next week's review.
+9. **Result — no real change** (`/result/b`) — −2% vs −4%. Verdict "No real change", with both stations' numbers shown beside it in points (B 41% → 40%, −1 pt; D 45% → 43%, −2 pts). Suggests a different type of fix. Button: Add to next week's review.
 
 Off the main navigation (installer and public):
 
 10. **Install check** (`/install`) — 4-step tracker: mounted · camera sees only the bin (6 test images) · accuracy check · privacy approval. A test image that catches a hand is deleted and logged; the station must be re-tested.
-11. **Hardware module** (`/hardware`) — Clip-in module, about 16 × 10 × 5 cm, 0.6 kg (estimates), downward camera with privacy shield.
+11. **Hardware module** (`/hardware`) — Clip-in module, about 16 × 10 × 5 cm, 0.6 kg (estimates), downward camera with privacy shield (CAD Rev B: shield one notch lower). Links to the interactive 3D CAD model and 3D station walkthrough in `prototype/3d/`.
 12. **Station notice** (`/notice`) — The only thing at the bin: "This bin looks at what goes in. It never records you."
 
 ## 6. Done when

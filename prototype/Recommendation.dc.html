@@ -32,7 +32,7 @@ button{font-family:inherit}
     <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
       <a href="StationDetail.dc.html" style="font-size: 14px">← Back to Station A</a>
       <div>
-        <p style="margin: 0; font-size: 13px; color: #555555">Recommended change · Station A · open 2 days</p>
+        <p style="margin: 0; font-size: 13px; color: #555555">Recommended change · Station A · <strong style="color: #7A3A05">open 2 days, act within 14 days</strong></p>
         <h1 style="margin: 4px 0 0; font-size: 28px">Put a trash bin right next to the Big Belly</h1>
         <p style="margin: 8px 0 0; color: #3D3D3D">Pairing gives people a trash option at the same spot, so trash stops going into recycling.</p>
       </div>
@@ -55,8 +55,25 @@ button{font-family:inherit}
       </section>
 
       <sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">
+        <section aria-label="Decide and log" style="background: #FFFFFF; border: 2px solid #1F4FB8; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <ol aria-label="Steps" style="margin: 0; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px">
+            <li style="padding: 4px 10px; border-radius: 999px; background: #1F4FB8; color: #FFFFFF; font-weight: 600">Step 1 · Decide (you are here)</li>
+            <li style="padding: 4px 10px; border-radius: 999px; background: #EDEDED; color: #333333">Step 2 · Log the change</li>
+            <li style="padding: 4px 10px; border-radius: 999px; background: #EDEDED; color: #333333">Step 3 · Read the result after 2 audits</li>
+          </ol>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="owner" style="font-weight: 600; font-size: 14px">Owner of this change</label>
+              <select id="owner" style="font: inherit; min-height: 44px; padding: 0 8px; border: 1px solid #8A8A8A; border-radius: 6px; min-width: 260px">
+                <option>Grounds · area supervisor</option>
+                <option>Materials &amp; Recycling</option>
+              </select>
+            </div>
+            <a class="btn" href="LogChange.dc.html" style="padding: 12px 20px; border-radius: 6px; background: #1F4FB8; text-decoration: none; font-weight: 600; font-size: 14px">Accept, then log this change</a>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #3D3D3D"><strong>Grounds is notified when you log this.</strong> You don't need to send a separate request.</p>
+        </section>
         <section style="display: flex; flex-wrap: wrap; gap: 12px">
-          <a class="btn" href="LogChange.dc.html" style="padding: 12px 20px; border-radius: 6px; background: #1F4FB8; text-decoration: none; font-weight: 600; font-size: 14px">Accept and plan this change</a>
           <button type="button" onClick="{{showRunner}}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #1F4FB8; background: #FFFFFF; color: #1F4FB8; font-weight: 600; font-size: 14px; cursor: pointer">I disagree, choose another option</button>
           <button type="button" onClick="{{showDismiss}}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #8A8A8A; background: #FFFFFF; color: #333333; font-weight: 600; font-size: 14px; cursor: pointer">This can't be done</button>
         </section>

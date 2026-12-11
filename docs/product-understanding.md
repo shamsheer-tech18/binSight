@@ -1,6 +1,6 @@
 # BinSight — Product Understanding
 
-> Matches the current prototype in `/prototype`.
+> Matches the current prototype (Rev 2) in `/prototype` and the [final integrated product report](BinSight-Final-Report.pdf) (EMGT 6750, Group 3, Dec 9, 2026).
 
 ## The product in one paragraph
 
@@ -10,6 +10,7 @@ BinSight helps a university's recycling team find out **which outdoor bins get c
 - **First setting:** 2–4 outdoor or open-area stations at Northeastern, starting with the new Big Belly station
 - **Business model:** a paid one-semester pilot, then a yearly fee per station
 - **Stage:** concept moving to pilot. Nothing is built; outdoor sensing accuracy is untested.
+- **Recommendation (final report): MODIFY.** Fund a gated one-semester pilot at 2–4 outdoor stations, fix the hand-off from recommendation to action first, and re-test it before building anything else.
 
 The thesis: *accurate data that nobody acts on is a dashboard, and a dashboard is not a business.*
 
@@ -47,7 +48,7 @@ The university can't see where sorting breaks down, so it can't tell which fixes
 
 **Marcus's job to be done:** when I only find out about contamination from the annual audit or a rejected load, I want to see which stations, items and times drive it and whether a bin change lowered it, so I can spend limited budget and staff time on fixes that work.
 
-**Open question:** the budget owner is not confirmed. It could be Materials and Recycling or Grounds.
+**Open question:** the budget owner is not confirmed, and no one has said they will pay. Candidates: Materials and Recycling, Grounds, the sustainability office, or dining services where a contracted operator controls the space. The first 90 days are designed to find out.
 
 ## How BinSight works
 
@@ -59,7 +60,7 @@ The loop closes through the learning record: every fix, its runner-up and its ve
 
 **The parts**
 
-- **Station module (hardware).** About 16 × 10 × 5 cm and 0.6 kg (estimates). Clips under the lid of an existing bin with no drilling. A downward camera with a privacy shield sees only the bin's interior. An on-device chip identifies each item and gives a confidence score. Stores 7 days of readings if the signal drops; runs on the Big Belly's solar battery or a battery pack.
+- **Station module (hardware).** About 160 × 100 × 50 mm plus a 20 mm shield, about 0.6 kg (estimates). Clips under the lid of an existing bin with no drilling, in about 15 minutes. A downward camera with a privacy shield sees only the bin's interior. An on-device chip identifies each item and gives a confidence score. Stores 7 days of readings if the signal drops; runs on the Big Belly's solar battery or a battery pack. **CAD Rev B** lowers the shield one notch after a hand was caught at the bag-change edge in install testing (6 of 6 tests now pass). See the interactive [3D CAD model](../prototype/3d/BinSight-CAD-Model.html) and the [3D station walkthrough](../prototype/3d/BinSight-3D-Station.html).
 - **Sensing output (AI).** For each item: a waste type and a confidence score. Readings below the confidence threshold are marked uncertain and never counted as mistakes. A whole bag dumped at once is one mixed-bag event, not many item mistakes. Raw images are deleted within 7 days; only item records leave the module.
 - **Two kinds of data.** Sensor counts are continuous and show where to look. Weighed hand audits are the official result. The two are always labelled and never mixed.
 - **Weekly view (software).** Marcus's dashboard: station status, problem items and times, one recommended fix, the change log and before-and-after results.
@@ -86,6 +87,15 @@ A paid one-semester pilot at 2–4 outdoor or open-area stations, starting with 
 7. **Report:** a monthly report to the University Waste Management Office team; at the end of the pilot it supports the decision to renew or expand.
 
 ![Roadmap](images/roadmap.png)
+
+Each horizon answers one question, and the next starts only if its gate is met:
+
+| Horizon | Question | Gate |
+| --- | --- | --- |
+| **NOW** (0–3 months, committed) | Is the data good enough to act on, and will the team act? | Accuracy ≥90%, no high-impact category below 80%; Issue-to-Action ≥70% |
+| **NEAR** (3–6 months) | Do the changes improve sorting? | Changed stations beat the comparison without slowing disposal |
+| **NEXT** (6–12 months) | Will someone with a budget pay? | A signed subscription with a named budget owner |
+| **FUTURE** (12–18+ months) | Can we add stations without starting over? | New stations go live with less effort each time; at least 6 paid stations and a second-site pilot |
 
 If the camera fails its accuracy gate, the pilot carries on with hand audits only. If the team still acts on that data, BinSight becomes a measurement service without hardware; if no one acts on it, we stop.
 
@@ -148,7 +158,7 @@ The pilot succeeds if audited contamination at changed stations falls **at least
 
 ## Business model and risks
 
-Every customer starts with a paid one-semester pilot covering installation, audits and the weekly view. After that, a yearly fee per station that includes hardware, maintenance and updates. We keep ownership of the hardware, so there is no large upfront cost. Pricing rests on the disposal-fee gap, audit and handling time, and recovered material, not on contamination fees.
+No price is set yet. The rule is that a station's yearly fee must be clearly lower than the value it creates (Value-to-Fee Ratio of at least 2 : 1 at the midpoint, reported as a range). Every customer starts with a paid one-semester pilot covering installation, audits and the weekly view. After that, a yearly fee per station that includes hardware, maintenance and updates. We keep ownership of the hardware, so there is no large upfront cost. Pricing rests on the disposal-fee gap, audit and handling time, and recovered material, not on contamination fees.
 
 | Risk | Why it matters | How we handle it |
 | --- | --- | --- |
@@ -156,7 +166,8 @@ Every customer starts with a paid one-semester pilot covering installation, audi
 | The recommendation picks the wrong fix | Accurate data can still lead to the wrong action (main reviewer feedback) | Show evidence and the runner-up; let Marcus challenge it; log every choice and result |
 | No one confirms a budget | No paid conversion | Find the budget owner in the first 3 months; pivot buyer by month 6 |
 | A camera in a public space fails privacy review | The pilot is blocked | Field-of-view test before approval; items, not people; images deleted within 7 days |
-| The team doesn't act on findings | Visibility without results | One fix per problem with a named owner; issue-to-action rate tracked |
+| The team doesn't act on findings | Visibility without results. **Weakest link in testing: 2 of 5 reached a logged change unaided** | One fix per problem with a named owner; Rev 2 hand-off fixes; re-test with 5 new people; issue-to-action rate tracked |
+| Mounting and power don't fit Grounds' routine | Battery swaps could add a task for Grounds | Ask Grounds; start the pilot at a solar-powered station |
 
 ## What the prototype tests
 
@@ -164,9 +175,33 @@ Every customer starts with a paid one-semester pilot covering installation, audi
 
 It tests usability, trust, workflow fit and value with real stakeholders. It does **not** test sensing accuracy; that is the pilot's job.
 
+## What testing showed
+
+Five moderated 40-minute think-aloud sessions (campus recycling and facilities staff, a Grounds supervisor, an outside operations manager, and a graduate student as a proxy), plus five-minute intercepts with 5 people at an outdoor station.
+
+| Measure | Target | Result | Met |
+| --- | --- | --- | --- |
+| Reached a logged change without help | 4 of 5 | 2 of 5 | No |
+| Correct action in tasks T2–T5 | 80% | 14 of 20 (70%) | No |
+| Explained sensor vs audit | 4 of 5 | 4 of 5 | Yes |
+| Reliance on a result (1–5) | Median 4 | Median 4 | Yes |
+| Bin users could say what is recorded | 4 of 5 | 4 of 5 | Yes |
+| Install check | Fault fixed, no mount blocker | Fault fixed, battery swaps raised | Partly |
+
+**Trust held; action did not.** We expected trust to be the risk. Instead, people read uncertain and missing data correctly, but the hand-off from recommendation to a logged change broke.
+
+**Rev 2 changes (in this repo):** the attribution warning now blocks logging inside the form until the user picks "log with flag" or "choose another station"; the owner sits beside Accept with "Grounds is notified when you log this"; the age reads "open 2 days, act within 14 days"; labelled steps and an "Accept, then log this change" button; both stations' numbers beside a no-change verdict, in points; CAD Rev B lowers the shield. Only the attribution warning has been re-tested (2 of 2 saw it).
+
+**Decision: MODIFY.** The core idea held where we could test it; the part that failed is a fixable workflow. Next: re-test the Rev 2 path with 5 new participants against the same targets. Real sensing and live data stay unbuilt until that passes.
+
+**Limits:** five participants (one a proxy), station figures and AI output prepared in advance, one Grounds reviewer, and eight research interviews against a target of twelve.
+
 ## Open questions
 
-- [ ] Who holds the budget for outdoor stations: Materials and Recycling or Grounds?
+- [ ] Who holds the budget: Materials and Recycling, Grounds, the sustainability office or dining services? (name by month 3; pivot buyer if none by month 6)
+- [ ] Can battery-pack swaps ride on bag changes? (question for Grounds; pilot starts at solar stations)
+- [ ] Which hauler applies: Casella (interviews) or Republic Services (earlier assignment)?
+- [ ] Privacy review with the privacy office (not yet held)
 - [ ] How long to wait before judging a change (PRD Q-10)?
 - [ ] Real module size, weight and power source
 - [ ] Should the camera pause automatically during bag changes?
