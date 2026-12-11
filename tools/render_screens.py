@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-import pathlib
+import os, pathlib
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 SITE=(ROOT/'prototype').as_uri()+'/'
 OUT=str(ROOT/'docs'/'screens')+'/'
@@ -23,7 +23,7 @@ async def load(page, f):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=['--no-sandbox'])
+        b = await p.chromium.launch(args=['--no-sandbox'], executable_path=os.environ.get('CHROME_PATH') or None)
         ctx = await b.new_context(viewport={'width':1280,'height':800}, device_scale_factor=2)
         await ctx.route('**/*', lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
         page = await ctx.new_page()
@@ -36,7 +36,7 @@ async def main():
         await load(page,'Recommendation.dc.html'); await page.get_by_role('button', name="This can't be done").click(); await shot(page,'06_rec_cant')
         await load(page,'LogChange.dc.html'); await shot(page,'07_log_form')
         await setsel(page,'#dt','2026-11-30'); await page.get_by_role('button', name='Log change').click(); await shot(page,'08_log_error')
-        await load(page,'LogChange.dc.html'); await setsel(page,'#st','C'); await page.get_by_role('button', name='Log change').click(); await shot(page,'09_log_warn')
+        await load(page,'LogChange.dc.html'); await setsel(page,'#st','C'); await shot(page,'09_log_warn')  # Rev 2: warning shows inside the form; logging is off until a choice is made
         await load(page,'LogChange.dc.html'); await page.get_by_role('button', name='Log change').click(); await shot(page,'10_log_done')
         await load(page,'ResultImproved.dc.html'); await shot(page,'11_result_c')
         await load(page,'Summary.dc.html'); await shot(page,'12_summary')
