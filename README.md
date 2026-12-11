@@ -5,7 +5,7 @@
 BinSight is a product concept for campus recycling. This repository holds the clickable prototype (Rev 2), interactive 3D models of the hardware, screenshots, a walkthrough PDF, the product understanding document and the **final integrated product report**.
 
 **▶ Live prototype: https://binsightneu.netlify.app** — best viewed on a laptop.
-**📄 Final report:** [docs/BinSight-Final-Report.pdf](docs/BinSight-Final-Report.pdf) (EMGT 6750, Group 3, Dec 9, 2026)
+**📄 Final report:** [docs/BinSight-Final-Report.pdf](docs/BinSight-Final-Report.pdf) (Dec 9, 2026)
 **🧊 3D hardware:** [module CAD model](prototype/3d/BinSight-CAD-Model.html) · [station walkthrough](prototype/3d/BinSight-3D-Station.html)
 
 ![Overview screen](docs/screens/01_overview.png)
@@ -31,7 +31,7 @@ BinSight is a product concept for campus recycling. This repository holds the cl
 - [How the screens are built](#how-the-screens-are-built)
 - [Known gaps and open questions](#known-gaps-and-open-questions)
 - [Next steps](#next-steps)
-- [Team](#team)
+- [About](#about)
 
 ---
 
@@ -315,9 +315,9 @@ Open product questions (see Section 10.3 of the final report):
 
 ---
 
-## Team
+## About
 
-Built as the Group 3 project for EMGT 6750 Advanced Product Management, Fall 2026, Northeastern University.
+Done as part of a project at Northeastern University.
 
 ---
 

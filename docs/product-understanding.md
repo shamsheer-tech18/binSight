@@ -1,6 +1,6 @@
 # BinSight — Product Understanding
 
-> Matches the current prototype (Rev 2) in `/prototype` and the [final integrated product report](BinSight-Final-Report.pdf) (EMGT 6750, Group 3, Dec 9, 2026).
+> Matches the current prototype (Rev 2) in `/prototype` and the [final integrated product report](BinSight-Final-Report.pdf) (Dec 9, 2026).
 
 ## The product in one paragraph
 
